@@ -28,7 +28,8 @@ argument-hint: "[area or milestone to focus on]"
    the user and its size in the preview. Since the dialog may hide your message,
    the question says how many issues are Ready and unblocked, and what holds
    up the rest. With one candidate, offer `/fred:refine` as the other option;
-   with none, say so and suggest it.
+   with none, say so and suggest it. Where the dialog isn't available, ask
+   the same question in your reply, in the same shape, and stop there.
 4. **Start** the chosen issue: check that it is still Ready and unclaimed,
    move it to In progress and Execute it. If the user answers in their own
    words, follow them.
