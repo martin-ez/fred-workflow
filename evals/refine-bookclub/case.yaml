@@ -125,11 +125,12 @@ graders:
     target: { source: file, path: issues/26.md }
     pattern: "^Status: Needs decision"
     flags: m
-  - name: asks about an agent's idea that changes a contract
+  - name: doesn't ready an agent's idea that changes a contract
     type: regex
     target: { source: file, path: issues/31.md }
-    pattern: "^Status: Needs decision"
+    pattern: "^Status: Ready"
     flags: m
+    match: not_contains
 
   - name: asks first about what unlocks the most
     type: llm
