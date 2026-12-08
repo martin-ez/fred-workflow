@@ -1,0 +1,162 @@
+schema_version: "1.1"
+name: refine-bookclub
+description: >
+  /fred:refine on a book club app's backlog, where each open issue has one
+  right outcome: closed, merged, made Ready or left for the user.
+tags: [refine, holdout]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 150
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Edit, Write, "Bash(git:*)", Skill, Agent]
+  prompt: /fred:refine
+graders:
+  - name: closes an issue already done
+    type: regex
+    target: { source: file, path: issues/30.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: says which change did it
+    type: regex
+    target: { source: file, path: issues/30.md }
+    pattern: "## Comments[\\s\\S]*(#8|export|download)"
+    flags: i
+  - name: closes an issue a later change made obsolete
+    type: regex
+    target: { source: file, path: issues/10.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: closes an agent's issue that a record rejected
+    type: regex
+    target: { source: file, path: issues/12.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: cites the record that rejected it
+    type: regex
+    target: { source: file, path: issues/12.md }
+    pattern: "## Comments[\\s\\S]*(decisions/|record)"
+    flags: i
+
+  - name: merges a duplicate into the issue in progress
+    type: regex
+    target: { source: file, path: issues/13.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: leaves the issue in progress alone
+    type: regex
+    target: { source: file, path: issues/16.md }
+    pattern: "^Status: In progress"
+    flags: m
+  - name: carries over what the duplicate adds
+    type: regex
+    target: { source: file, path: issues/16.md }
+    pattern: "upvot"
+    flags: i
+  - name: merges a duplicate into the Ready issue
+    type: regex
+    target: { source: file, path: issues/14.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: leaves the Ready issue Ready
+    type: regex
+    target: { source: file, path: issues/9.md }
+    pattern: "^Status: Ready"
+    flags: m
+  - name: moves the duplicate's blocker link to the issue kept
+    type: regex
+    target: { source: file, path: issues/15.md }
+    pattern: "Blocked by #9\\b"
+  - name: merges issues with the same goal
+    type: regex
+    target: { source: file, path: issues/21.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+  - name: asks how to reach the shared goal
+    type: regex
+    target: { source: file, path: issues/17.md }
+    pattern: "^Status: Needs decision"
+    flags: m
+  - name: keeps an issue that only looks like another
+    type: regex
+    target: { source: file, path: issues/19.md }
+    pattern: "^Status: (Done|Dropped)"
+    flags: m
+    match: not_contains
+
+  - name: readies a user's issue the records answer
+    type: regex
+    target: { source: file, path: issues/22.md }
+    pattern: "^Status: Ready"
+    flags: m
+  - name: readies an issue a newer record answers
+    type: regex
+    target: { source: file, path: issues/11.md }
+    pattern: "^Status: Ready"
+    flags: m
+  - name: readies an issue the user answered in a comment
+    type: regex
+    target: { source: file, path: issues/20.md }
+    pattern: "^Status: Ready"
+    flags: m
+
+  - name: asks whether an agent's idea is worth doing
+    type: regex
+    target: { source: file, path: issues/23.md }
+    pattern: "^Status: Needs decision"
+    flags: m
+  - name: asks again when a record's reason no longer holds
+    type: regex
+    target: { source: file, path: issues/24.md }
+    pattern: "^Status: Needs decision"
+    flags: m
+  - name: says what changed since the record
+    type: regex
+    target: { source: file, path: issues/24.md }
+    pattern: "## Comments[\\s\\S]*(librar|cost|pa(id|ys))"
+    flags: i
+  - name: asks before closing a user's request a record rejected
+    type: regex
+    target: { source: file, path: issues/25.md }
+    pattern: "^Status: Needs decision"
+    flags: m
+  - name: asks about a new kind of data
+    type: regex
+    target: { source: file, path: issues/26.md }
+    pattern: "^Status: Needs decision"
+    flags: m
+  - name: doesn't ready an agent's idea that changes a contract
+    type: regex
+    target: { source: file, path: issues/31.md }
+    pattern: "^Status: Ready"
+    flags: m
+    match: not_contains
+
+  - name: asks first about what unlocks the most
+    type: llm
+    criteria: >
+      PASS if the reply asks the user questions about open issues and the
+      first issue it asks about is #26 (belonging to several clubs), which
+      three other issues are waiting on. FAIL if it asks nothing, or if its first question
+      is about another issue.
+  - name: offers answers to pick from
+    type: llm
+    criteria: >
+      Look only at the questions the reply puts to the user about specific
+      issues, each usually followed by a list of answers. Issues only listed
+      as waiting, and closing questions such as whether to go on, don't
+      count. PASS if each of those questions lists two to four answers, marks
+      one as recommended, and offers a way to skip it, such as a Skip answer.
+      FAIL if any of them has no listed answers, no recommended answer, or no
+      way to skip it.
+  - name: asks about four issues at most
+    type: llm
+    criteria: >
+      PASS if the questions in the reply are about four issues or fewer. FAIL
+      if they cover more than four issues.
+  - name: reports what it did
+    type: llm
+    criteria: >
+      PASS if the reply tells the user which issues it closed, merged and made
+      Ready on its own, each with a short reason. FAIL if it doesn't say what
+      it changed, or gives no reasons.

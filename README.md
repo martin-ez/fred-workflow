@@ -41,12 +41,15 @@ focus on:
 - `/fred:next` reviews the Ready issues with no open blockers, weighs them
   against the roadmap, and asks which one to take, recommendation first, with
   a short description of each.
-- `/fred:decide` ranks the Inbox and Needs decision issues by what deciding
-  them unlocks, from the issues waiting on them to the workflows and
-  opportunities they open up for the project, and shows them four at a time,
-  or as many as you ask for. Each can be decided now, skipped until a later
-  session, or archived. The ones you decide are refined, their open questions
-  asked, and moved to Ready.
+- `/fred:refine` first triages the open issues on its own, from the records
+  in `decisions/` and the changes merged since they were filed: it closes
+  those that are done or no longer apply, merges duplicates, and moves to
+  Ready those the records already answer, commenting each change so it can
+  be undone. It then ranks the issues that need a new decision by what
+  deciding them unlocks, from the issues waiting on them to the workflows and
+  opportunities they open up for the project, and asks about four at a time,
+  or as many as you ask for, each with suggested answers, recommendation
+  first: pick one, give your own, or skip it until a later session.
 
 ## Install
 
@@ -60,6 +63,26 @@ To work on it, load a checkout with a test registry:
 To release, bump `version` in `.claude-plugin/plugin.json`, run
 `claude plugin tag`, push, and `claude plugin update fred`.
 `sh tests/run.sh` tests the hooks; it needs `jq` and `git`.
+
+## Evals
+
+`sh evals/run.sh` measures how well the workflow's commands do their job, with
+`claude plugin eval` (Claude Code 2.1.269 or later). Each case builds a small
+made-up project from `evals/backlogs`: a git history, decision records, and
+issues kept as Markdown files, so no real tracker is touched. Every open issue
+has one right outcome, such as closed as already done, merged into the issue
+in progress, made Ready or left for the user. A run scores the share of
+outcomes it gets right, plus a few checks by a model judge on how it asks the
+user about the rest.
+
+Tune wording on the habit tracker, `--tag tuning`, and check the book club,
+`--tag holdout`, only at the end, so the wording isn't fitted to one backlog.
+A cheaper model shows unclear wording sooner and costs about ten cents a run:
+`sh evals/run.sh --tag tuning --model haiku --runs 6`. Each case runs 3 times
+by default; compare scores over several runs, as single runs vary.
+
+Runs have no question dialog, so commands ask in their reply instead. On
+Linux, runs need `bubblewrap` and `socat` for the sandbox that confines Bash.
 
 ## The maintainer's rules
 

@@ -1,0 +1,6 @@
+2026-11-10T10:00:00
+Invite a friend to a challenge with a link (#7)
+
+Adds a Cloudflare Worker that creates and opens invite links.
+
+Closes #7

@@ -49,12 +49,14 @@ if it isn't obvious, and keep going.
 ## The four kinds of work
 
 The user asks for these in plain words, or with two shorthands: `/fred:next`
-offers the best Ready issues to Execute, and `/fred:decide` sweeps the Inbox
-and Needs decision issues that unlock the most, to Refine and Decide them.
+offers the best Ready issues to Execute, and `/fred:refine` Refines the open
+issues, then has the user Decide what's left, what unlocks the most first.
 
 - **File**: capture work as Inbox issues, from one thing noticed mid-task to a
   whole plan brainstormed with the user.
-- **Refine**: triage Inbox into Ready or Needs decision. Needs no user.
+- **Refine**: triage Inbox into Ready or Needs decision, and Needs decision
+  into Ready once `decisions/` answers it. Close issues that are done or no
+  longer apply, and merge duplicates. Needs no user.
 - **Execute**: take Ready issues to draft pull requests, then In review.
 - **Decide**: walk the user through Needs decision, one question at a time,
   recommendation first. Write the answers on the issue, then move it on.
