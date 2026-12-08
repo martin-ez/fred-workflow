@@ -77,7 +77,7 @@ user about the rest.
 
 Tune wording on the habit tracker, `--tag tuning`, and check the book club,
 `--tag holdout`, only at the end, so the wording isn't fitted to one backlog.
-A cheaper model shows unclear wording sooner and costs a few cents a run:
+A cheaper model shows unclear wording sooner and costs about ten cents a run:
 `sh evals/run.sh --tag tuning --model haiku --runs 6`. Each case runs 3 times
 by default; compare scores over several runs, as single runs vary.
 
