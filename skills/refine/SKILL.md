@@ -64,7 +64,8 @@ answers to pick from.
    user's own. Dropping or merging the issue can be an answer. For an issue
    the user didn't ask for, Drop is one, and picking another accepts it.
    Show what an answer would look like, such as a data shape or a screen
-   sketch, in its preview when that helps.
+   sketch, in its preview when that helps. Where the dialog isn't available,
+   ask the same questions in your reply, in the same shape, and stop there.
 5. **Apply** each answer: write it on the issue with what follows from it,
    and move the issue to Ready once no question is left. If an answer in the
    user's own words leaves something unclear, ask now. Drop or merge as the
