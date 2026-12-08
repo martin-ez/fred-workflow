@@ -9,7 +9,7 @@ context:
 execution:
   max_turns: 150
   timeout_seconds: 1800
-  allowed_tools: [Read, Glob, Grep, Edit, Write, Bash, Skill, Agent]
+  allowed_tools: [Read, Glob, Grep, Edit, Write, "Bash(git:*)", Skill, Agent]
   prompt: /fred:refine
 graders:
   - name: closes an issue already done

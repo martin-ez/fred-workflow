@@ -5,4 +5,4 @@
 root=$(cd "$(dirname "$0")/.." && pwd)
 exec env -u CLAUDE_CODE_PLUGIN_DIRS -u FRED_REGISTRY \
   claude plugin eval "$root" --scaffold --trust-plugin --ablation none \
-  --allow-tools Edit Write Bash "$@"
+  --allow-tools Edit Write "Bash(git:*)" "$@"
