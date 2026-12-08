@@ -41,7 +41,7 @@ focus on:
 - `/fred:next` reviews the Ready issues with no open blockers, weighs them
   against the roadmap, and asks which one to take, recommendation first, with
   a short description of each.
-- `/fred:decide` first triages the open issues on its own, from the records
+- `/fred:refine` first triages the open issues on its own, from the records
   in `decisions/` and the changes merged since they were filed: it closes
   those that are done or no longer apply, merges duplicates, and moves to
   Ready those the records already answer, commenting each change so it can

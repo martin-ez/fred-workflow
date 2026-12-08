@@ -1,5 +1,5 @@
 ---
-name: decide
+name: refine
 description: >
   Triage the open issues on your own, closing those done or obsolete, merging
   duplicates and moving to Ready those `decisions/` already answers, then ask
@@ -9,7 +9,7 @@ description: >
 argument-hint: "[batch size] [area or milestone to focus on]"
 ---
 
-# Decide
+# Refine
 
 Settle on your own all that `decisions/` and the project's recent changes
 already answer, then ask the user only for the decisions left, each with

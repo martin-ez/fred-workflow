@@ -49,9 +49,8 @@ if it isn't obvious, and keep going.
 ## The four kinds of work
 
 The user asks for these in plain words, or with two shorthands: `/fred:next`
-offers the best Ready issues to Execute, and `/fred:decide` Refines the open
-issues, then asks the user for the decisions left, those that unlock the most
-first.
+offers the best Ready issues to Execute, and `/fred:refine` Refines the open
+issues, then has the user Decide what's left, what unlocks the most first.
 
 - **File**: capture work as Inbox issues, from one thing noticed mid-task to a
   whole plan brainstormed with the user.

@@ -27,7 +27,7 @@ argument-hint: "[area or milestone to focus on]"
    now, and put its place on the roadmap, what it unlocks, what it needs from
    the user and its size in the preview. Since the dialog may hide your message,
    the question says how many issues are Ready and unblocked, and what holds
-   up the rest. With one candidate, offer `/fred:decide` as the other option;
+   up the rest. With one candidate, offer `/fred:refine` as the other option;
    with none, say so and suggest it.
 4. **Start** the chosen issue: check that it is still Ready and unclaimed,
    move it to In progress and Execute it. If the user answers in their own
