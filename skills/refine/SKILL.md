@@ -21,10 +21,11 @@ answers to pick from.
    that bear on them, each named after the question it answers.
 2. **Triage** them without the user, reading the code an issue touches when
    its title and body aren't enough:
-   - **Close** an issue that is done, no longer applies after a later
-     change, or asks for what a record rejected. If it gives a reason that
-     record's Why no longer holds, move it to Needs decision instead, saying
-     what changed.
+   - **Close** an issue that is done or no longer applies after a later
+     change. Close one asking for what a record rejected only if an agent
+     filed it and gave no reason the record's Why no longer holds; otherwise
+     move it to Needs decision, saying what the record decided and what
+     changed.
    - **Merge** duplicates and issues with the same goal into the one further
      along, or else the older one, carrying over what the other adds, such
      as details, blockers and, if the user filed it, its source. Different
