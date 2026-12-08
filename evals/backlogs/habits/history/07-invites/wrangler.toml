@@ -1,0 +1,7 @@
+name = "streaks-invites"
+main = "worker/invite.ts"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "INVITES"
+id = "streaks-invites"

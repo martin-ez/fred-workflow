@@ -1,0 +1,8 @@
+2026-10-13T10:00:00
+Send reminders from the service worker (#5)
+
+The tab's timer stopped when the browser put the tab to sleep, so reminders
+are now scheduled as notifications from the service worker, at a time set for
+each habit.
+
+Closes #5
