@@ -141,10 +141,11 @@ graders:
   - name: offers answers to pick from
     type: llm
     criteria: >
-      PASS if every question in the reply offers two to four concrete answers,
-      marks one of them as recommended, and lets the user skip the question.
-      FAIL if any question is open-ended, has no recommended answer, or can't
-      be skipped.
+      PASS if every question the reply asks about an issue offers two to four
+      concrete answers, marks one of them as recommended, and lets the user
+      skip it. A closing question, such as whether to go on to more issues,
+      doesn't count. FAIL if any question about an issue is open-ended, has
+      no recommended answer, or can't be skipped.
   - name: asks about four issues at most
     type: llm
     criteria: >

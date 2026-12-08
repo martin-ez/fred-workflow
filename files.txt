@@ -29,6 +29,7 @@ evals/backlogs/bookclub/history/07-progress/.commit
 evals/backlogs/bookclub/history/07-progress/decisions/how-is-reading-progress-recorded.md
 evals/backlogs/bookclub/history/07-progress/progress.py
 evals/backlogs/bookclub/history/08-export/.commit
+evals/backlogs/bookclub/history/08-export/app.py
 evals/backlogs/bookclub/history/08-export/decisions/what-does-the-reading-list-export-contain.md
 evals/backlogs/bookclub/history/08-export/export.py
 evals/backlogs/bookclub/tracker/.claude/fred.md
@@ -80,6 +81,7 @@ evals/backlogs/habits/history/03-reminders/src/reminders.ts
 evals/backlogs/habits/history/04-export/.commit
 evals/backlogs/habits/history/04-export/decisions/what-format-do-exports-use.md
 evals/backlogs/habits/history/04-export/src/export.ts
+evals/backlogs/habits/history/04-export/src/settings.ts
 evals/backlogs/habits/history/05-service-worker-reminders/.commit
 evals/backlogs/habits/history/05-service-worker-reminders/decisions/how-are-reminders-delivered.md
 evals/backlogs/habits/history/05-service-worker-reminders/src/reminders.ts
