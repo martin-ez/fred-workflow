@@ -41,12 +41,15 @@ focus on:
 - `/fred:next` reviews the Ready issues with no open blockers, weighs them
   against the roadmap, and asks which one to take, recommendation first, with
   a short description of each.
-- `/fred:decide` ranks the Inbox and Needs decision issues by what deciding
-  them unlocks, from the issues waiting on them to the workflows and
-  opportunities they open up for the project, and shows them four at a time,
-  or as many as you ask for. Each can be decided now, skipped until a later
-  session, or archived. The ones you decide are refined, their open questions
-  asked, and moved to Ready.
+- `/fred:decide` first triages the open issues on its own, from the records
+  in `decisions/` and the changes merged since they were filed: it closes
+  those that are done or no longer apply, merges duplicates, and moves to
+  Ready those the records already answer, commenting each change so it can
+  be undone. It then ranks the issues that need a new decision by what
+  deciding them unlocks, from the issues waiting on them to the workflows and
+  opportunities they open up for the project, and asks about four at a time,
+  or as many as you ask for, each with suggested answers, recommendation
+  first: pick one, give your own, or skip it until a later session.
 
 ## Install
 
