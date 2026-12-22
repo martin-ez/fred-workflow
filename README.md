@@ -12,10 +12,11 @@ works. A session-start hook adds the workflow to every project that has one:
 
 ```md
 Tracker: GitHub Issues in martin-ez/app
-Statuses: one `status:` label; Done and Dropped are closed issues
+Statuses: the issue's built-in status. Inbox is Backlog, Needs decision is Draft, Ready is Todo, Dropped is Not planned or Duplicate; the others have the same name
 Source: a `source:user` or `source:agent` label
-Blockers: a "Blocked by #N" line in the body
+Blockers: the issue's built-in "blocked by" links
 Done: the pull request says "Closes #N", with the keyword before every issue
+Never assign an issue before it is Ready: GitHub moves an assigned Backlog issue to Todo
 ```
 
 Your own rules for every project go in your registry, `~/.claude/fred.md`. It
